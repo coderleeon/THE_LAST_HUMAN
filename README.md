@@ -30,7 +30,7 @@ a fresh run.
 | Route | Purpose |
 | --- | --- |
 | `/` | Landing page, live global counter, world map, rotating ticker, rules |
-| `/play` | Join the edition, get a Human ID, daily check-in, share proof of life |
+| `/play` | Join the edition, get a Human ID, daily check-in with celebration + live "still alive today" wall, share proof of life |
 | `/survivors` | Hall of Survivors for the latest completed/playable edition |
 | `/certificate` | Printable survivor certificate (survivors only) |
 
@@ -81,6 +81,7 @@ Override them locally with `VITE_SUPABASE_URL` and
 | `set_x_handle(p_x_handle)` | authenticated | Save/clear optional X handle |
 | `forget_device()` | authenticated | Anonymize profile and end the run |
 | `list_survivors()` | public | Hall of Survivors |
+| `get_today_check_ins()` | public | Current open day and the ordered "still alive today" check-in wall |
 | `get_certificate()` | authenticated | Survivor certificate data |
 
 ## Project layout

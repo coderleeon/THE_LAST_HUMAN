@@ -108,6 +108,23 @@ export interface RunDashboard {
   counts: EditionCounts;
 }
 
+export interface TodayCheckIn {
+  position: number;
+  humanNumber: number;
+  countryCode: string | null;
+  checkedInAt: number;
+  isMe: boolean;
+}
+
+export interface TodayCheckInsState {
+  edition: SeasonRecord | null;
+  roundNumber: number | null;
+  roundOpensAt: number | null;
+  roundClosesAt: number | null;
+  checkIns: TodayCheckIn[];
+  totalCheckedIn: number;
+}
+
 export interface SurvivorRow {
   humanNumber: number;
   survivedCount: number;

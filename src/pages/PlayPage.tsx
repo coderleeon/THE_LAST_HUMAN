@@ -5,11 +5,14 @@ import { CopyShareButton } from "@/components/CopyShareButton";
 import { Notice } from "@/components/Notice";
 import { SadVisual } from "@/components/SadVisual";
 import { StayAliveTicker } from "@/components/StayAliveTicker";
+import { StillAliveCelebration } from "@/components/StillAliveCelebration";
+import { StillAliveTodayWall } from "@/components/StillAliveTodayWall";
 import { TopBar } from "@/components/TopBar";
 import {
   checkIn,
   fetchHomeState,
   fetchRunDashboard,
+  fetchTodayCheckIns,
   forgetDevice,
   registerForEdition,
   saveXHandle,
@@ -25,7 +28,11 @@ import { useDocumentTitle, useLiveRefresh } from "@/lib/hooks";
 import { Link, navigate } from "@/lib/router";
 import { supabase } from "@/lib/supabase";
 import { buildTickerItems } from "@/lib/ticker";
-import type { RunDashboard, TickerItem } from "@/lib/types";
+import type {
+  RunDashboard,
+  TickerItem,
+  TodayCheckInsState,
+} from "@/lib/types";
 
 type NoticeState = { tone: "success" | "error"; text: string } | null;
 type BusyAction = "register" | "check-in" | "x-handle" | "forget" | null;
@@ -35,6 +42,9 @@ export function PlayPage() {
   const { loading: sessionLoading, hasSession } = useSession();
 
   const [dashboard, setDashboard] = useState<RunDashboard | null>(null);
+  const [todayCheckIns, setTodayCheckIns] =
+    useState<TodayCheckInsState | null>(null);
+  const [celebrationRound, setCelebrationRound] = useState<number | null>(null);
   const [tickerItems, setTickerItems] = useState<TickerItem[]>([]);
   const [loadError, setLoadError] = useState(false);
   const [notice, setNotice] = useState<NoticeState>(null);
@@ -49,9 +59,10 @@ export function PlayPage() {
 
   const load = useCallback(async () => {
     try {
-      const [nextDashboard, home] = await Promise.all([
+      const [nextDashboard, home, nextToday] = await Promise.all([
         fetchRunDashboard(),
         fetchHomeState().catch(() => null),
+        fetchTodayCheckIns().catch(() => null),
       ]);
 
       if (!nextDashboard.authenticated) {
@@ -61,6 +72,9 @@ export function PlayPage() {
       }
 
       setDashboard(nextDashboard);
+      if (nextToday) {
+        setTodayCheckIns(nextToday);
+      }
       if (home) {
         setTickerItems(
           buildTickerItems({
@@ -102,6 +116,10 @@ export function PlayPage() {
         : buildTickerItems({ joiners: [], checkIns: [] }),
     [tickerItems],
   );
+
+  const closeCelebration = useCallback(() => {
+    setCelebrationRound(null);
+  }, []);
 
   if (sessionLoading || !hasSession || !dashboard) {
     return (
@@ -204,11 +222,15 @@ export function PlayPage() {
         await load();
         return;
       }
-      setNotice({
-        tone: "success",
-        text: `Day ${result.roundNumber} saved. You're still alive — see you tomorrow.`,
-      });
       await load();
+      if (result.alreadyChecked) {
+        setNotice({
+          tone: "success",
+          text: `Day ${result.roundNumber} already saved. You're still alive — see you tomorrow.`,
+        });
+        return;
+      }
+      setCelebrationRound(result.roundNumber);
     } catch {
       setNotice({
         tone: "error",
@@ -506,6 +528,8 @@ export function PlayPage() {
               </p>
             ) : null}
 
+            <StillAliveTodayWall state={todayCheckIns} />
+
             <section className="grid gap-5 md:grid-cols-4">
               <article className="card-pop p-6 text-center">
                 <p className="text-xs font-extrabold tracking-[0.18em] text-muted">
@@ -647,6 +671,20 @@ export function PlayPage() {
         </div>
       </footer>
       <StayAliveTicker items={handleTicker} />
+      <StillAliveCelebration
+        open={celebrationRound !== null}
+        onClose={closeCelebration}
+        roundNumber={celebrationRound ?? currentRoundNumber ?? 1}
+        myHumanNumber={participant?.humanNumber ?? null}
+        position={
+          myCheckInPosition ??
+          todayCheckIns?.checkIns.find((row) => row.isMe)?.position ??
+          null
+        }
+        checkIns={todayCheckIns?.checkIns ?? []}
+        totalCheckedIn={todayCheckIns?.totalCheckedIn ?? 0}
+        shareText={shareText}
+      />
     </div>
   );
 }

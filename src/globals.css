@@ -166,10 +166,72 @@ input:focus-visible {
   animation: marker-ping 1.2s ease-out infinite;
 }
 
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-fade {
+  animation: modal-fade 0.2s ease both;
+}
+
+@keyframes celebrate-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.9) rotate(-1.5deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+.animate-celebrate-pop {
+  animation: celebrate-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(
+        var(--confetti-dx, 0px),
+        108vh,
+        0
+      )
+      rotate(var(--confetti-rot, 540deg));
+    opacity: 0.9;
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall 2.2s linear both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ticker-in,
   .rain-line,
-  .map-marker-pulse {
+  .map-marker-pulse,
+  .animate-modal-fade,
+  .animate-celebrate-pop,
+  .animate-confetti {
     animation: none;
+  }
+
+  .animate-confetti {
+    display: none;
   }
 }

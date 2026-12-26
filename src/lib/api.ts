@@ -8,6 +8,7 @@ import type {
   RunDashboard,
   SetXHandleResult,
   SurvivorsState,
+  TodayCheckInsState,
 } from "./types";
 
 async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> {
@@ -44,6 +45,10 @@ export function forgetDeviceOnServer(): Promise<ForgetDeviceResult> {
 
 export function fetchSurvivors(): Promise<SurvivorsState> {
   return rpc<SurvivorsState>("list_survivors");
+}
+
+export function fetchTodayCheckIns(): Promise<TodayCheckInsState> {
+  return rpc<TodayCheckInsState>("get_today_check_ins");
 }
 
 export function fetchCertificate(): Promise<CertificateState> {

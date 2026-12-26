@@ -53,6 +53,11 @@ clocks are only used to render countdowns. The key RPCs:
   registration deadline (for official editions: Round 1 start).
 - `check_in` — validates alive status and an open round
   (`opens_at <= now < effective_closes_at`), inserts once, records audit.
+- `get_today_check_ins` — finalizes due rounds, returns the currently open day
+  and an ordered wall of everyone checked in that day (Human ID, country,
+  check-in time, and `isMe` for the caller). It is public, like
+  `list_survivors`; the `/play` UI polls it every 10 seconds and celebrates
+  each successful check-in with the wall.
 - Round finalization is idempotent and claim-based. It eliminates non-checked
   alive participants, promotes Round 7 finishers to survivors, writes the
   season result snapshot, and marks the season completed.
