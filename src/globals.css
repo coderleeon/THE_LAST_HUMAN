@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fbf5e6;
+  --color-paper: #fffdf7;
+  --color-ink: #2b2118;
+  --color-muted: #6f6253;
+  --color-gold: #f6c445;
+  --color-gold-soft: #fde9a8;
+  --color-peach: #ffe1d6;
+  --color-mint: #d8f3dc;
+  --color-berry: #d9536b;
+  --color-line: #2b2118;
+  --font-sans: "Trebuchet MS", "Segoe UI", ui-rounded, system-ui, sans-serif;
+  --font-display: "Arial Rounded MT Bold", "Arial Rounded MT", "Trebuchet MS",
+    ui-rounded, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100svh;
+    margin: 0;
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        rgba(246, 196, 69, 0.32),
+        transparent 34rem
+      ),
+      var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 100;
+  border-radius: 9999px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-gold);
+  padding: 0.5rem 0.9rem;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+.btn-pop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  font-weight: 800;
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.btn-pop:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.btn-pop:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.btn-pop:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.btn-pop:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-berry);
+  outline-offset: 3px;
+}
+
+.card-pop {
+  border: 2px solid var(--color-ink);
+  border-radius: 1.5rem;
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+@keyframes ticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ticker-in {
+  animation: ticker-in 0.35s ease both;
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(13px);
+    opacity: 0;
+  }
+}
+
+.rain-line {
+  animation: rain-fall 1.6s linear infinite;
+}
+
+@keyframes marker-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.map-marker-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marker-ping 1.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker-in,
+  .rain-line,
+  .map-marker-pulse {
+    animation: none;
+  }
+}
