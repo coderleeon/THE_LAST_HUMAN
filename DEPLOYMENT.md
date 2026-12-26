@@ -36,11 +36,14 @@ are callable.
 
 - Anonymous sign-ins: **enabled** (`Authentication → Sign In / Providers`).
 - No email confirmation flow or OAuth providers are needed by the app.
-- Site URL / redirect URLs are not used by the SPA (no email or OAuth
-  redirects); set the Site URL to `https://thelasthuman.pages.dev` for
-  completeness.
+- Site URL is set to `https://thelasthuman.pages.dev` (no email or OAuth
+  redirects are used by the SPA).
 - The Supabase GitHub integration watches `supabase/migrations/` on `main` and
   runs pending migrations.
+- Applied migrations are tracked in `supabase_migrations.schema_migrations`.
+  The initial schema and seed migration were applied manually before the
+  integration was connected and recorded in that table; migration `0003` was
+  applied automatically by the integration on push.
 
 ## Migrations
 
@@ -48,7 +51,7 @@ are callable.
 | --- | --- |
 | `20261226000001_initial_schema.sql` | Tables, constraints, triggers, views, RPC functions, RLS/privileges |
 | `20261226000002_seed_2027_edition.sql` | First official edition: Dec 25–31, 2027, registration open |
-| `20261226000003_schedule_finalization.sql` | (Optional) `pg_cron` job calling `_finalize_playable_edition()` |
+| `20261226000003_schedule_finalization.sql` | Enables `pg_cron` and schedules `_finalize_playable_edition()` every 5 minutes |
 
 Finalization is also triggered lazily by every public/authenticated RPC, so
 missed cron runs never block or reopen rounds. Cron is an optimization only.
